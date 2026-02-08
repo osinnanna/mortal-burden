@@ -3,7 +3,7 @@
 	"package": "com.osinnanna.mortalburden.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
-		"ExampleMixin"
+      "PlayerDropInventoryMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

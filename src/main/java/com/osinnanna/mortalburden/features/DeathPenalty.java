@@ -1,8 +1,8 @@
 package com.osinnanna.mortalburden.features;
 
+import net.minecraft.util.math.random.Random;
 import net.minecraft.world.Difficulty;
 
-import java.util.Random;
 
 public class DeathPenalty {
     private DeathPenalty() {}
