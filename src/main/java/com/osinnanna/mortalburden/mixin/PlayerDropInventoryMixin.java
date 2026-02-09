@@ -9,6 +9,7 @@ import net.minecraft.util.math.random.Random;
 import net.minecraft.world.Difficulty;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.world.rule.GameRules;
+import com.osinnanna.mortalburden.features.ModGameRules;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -28,6 +29,11 @@ public abstract class PlayerDropInventoryMixin {
 
         boolean keepInv = world.getGameRules().getValue(GameRules.KEEP_INVENTORY);
         if (keepInv) return;
+        // Respect mod gamerule toggle for inventory penalty when keepInventory is false (drop on death)
+        boolean penaltyEnabled = world.getGameRules().getValue(ModGameRules.ENABLE_INVENTORY_PENALTY);
+        if (!penaltyEnabled) {
+            return;
+        }
 
         Difficulty difficulty = world.getDifficulty();
         boolean isHardcore = world.getServer().isHardcore();
