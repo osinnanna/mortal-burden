@@ -1,5 +1,6 @@
 package com.osinnanna.mortalburden;
 
+import com.osinnanna.mortalburden.features.ModCommands;
 import com.osinnanna.mortalburden.features.ModEvents;
 import com.osinnanna.mortalburden.features.ModGameRules;
 import net.fabricmc.api.ModInitializer;
@@ -17,5 +18,6 @@ public class MortalBurden implements ModInitializer {
         LOGGER.info("Loading ModEvents");
         ModEvents.register();
         ModGameRules.init();
+        ModCommands.register();
 	}
 }

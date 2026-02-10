@@ -36,6 +36,7 @@ public abstract class PlayerDropInventoryMixin {
         }
 
         Difficulty difficulty = world.getDifficulty();
+        assert world.getServer() != null;
         boolean isHardcore = world.getServer().isHardcore();
         int deletePercent = DeathPenalty.percentFor(difficulty, isHardcore);
         Random random = serverPlayer.getRandom();
